@@ -1,0 +1,1503 @@
+<!doctype html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="https://github.com/glsk-dev/DoHead/blob/main/logo.png?raw=true">
+  <title>DoHead2 - glsk976</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Material Design 2 (esta es una plantilla de Google, esta interfaz no la hice yo) ---------- */
+    :root {
+      --md-primary: #00c2ee;
+      --md-primary-variant: #005bee;
+      --md-secondary: #030eda;
+      --md-background: #fafafa;
+      --md-surface: #ffffff;
+      --md-error: #b00020;
+      --md-on-primary: #ffffff;
+      --md-on-surface: rgba(0, 0, 0, .87);
+      --md-on-surface-medium: rgba(0, 0, 0, .60);
+      --md-on-surface-disabled: rgba(0, 0, 0, .38);
+      --md-divider: rgba(0, 0, 0, .12);
+      --md-elevation-1: 0 2px 1px -1px rgba(0, 0, 0, .2), 0 1px 1px 0 rgba(0, 0, 0, .14), 0 1px 3px 0 rgba(0, 0, 0, .12);
+      --md-elevation-2: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
+      --md-elevation-4: 0 2px 4px -1px rgba(0, 0, 0, .2), 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12);
+      --md-elevation-6: 0 3px 5px -1px rgba(0, 0, 0, .2), 0 6px 10px 0 rgba(0, 0, 0, .14), 0 1px 18px 0 rgba(0, 0, 0, .12);
+      --md-elevation-8: 0 5px 5px -3px rgba(0, 0, 0, .2), 0 8px 10px 1px rgba(0, 0, 0, .14), 0 3px 14px 2px rgba(0, 0, 0, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 128px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: .03125em;
+      color: var(--md-on-surface);
+      background: var(--md-background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Typography scale ---------- */
+    .headline6 {
+      font-size: 20px;
+      line-height: 32px;
+      font-weight: 500;
+      letter-spacing: .0125em;
+      margin: 0;
+    }
+
+    .subtitle2 {
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: .0071428571em;
+      margin: 0;
+    }
+
+    .body2 {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      letter-spacing: .0178571429em;
+      margin: 0;
+    }
+
+    .caption {
+      font-size: 12px;
+      line-height: 20px;
+      font-weight: 400;
+      letter-spacing: .0333333333em;
+    }
+
+    .secondary {
+      color: var(--md-on-surface-medium);
+    }
+
+    /* ---------- Top app bar + tabs ---------- */
+    .top-app-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      box-shadow: var(--md-elevation-4);
+    }
+
+    .bar-row {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px;
+    }
+
+    .bar-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .bar-row .title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 500;
+      letter-spacing: .0125em;
+      margin: 0;
+    }
+
+    .bar-row .version {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .0333em;
+      padding: 2px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .16);
+    }
+
+    .tabs {
+      display: flex;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .tab {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 0;
+      min-width: 90px;
+      height: 48px;
+      padding: 0 16px;
+      border: 0;
+      background: transparent;
+      color: var(--md-on-primary);
+      opacity: .6;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .0892857143em;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+      transition: opacity .15s linear;
+    }
+
+    .tab:hover {
+      opacity: .8;
+    }
+
+    .tab[aria-selected="true"] {
+      opacity: 1;
+    }
+
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--md-on-primary);
+      transform: scaleX(0);
+      transition: transform .2s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .tab[aria-selected="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .tab:focus-visible {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    /* ---------- Layout ---------- */
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 136px 16px 24px;
+    }
+
+    .panel-view {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-view.active {
+      display: flex;
+    }
+
+    /* ---------- Card ---------- */
+    .card {
+      background: var(--md-surface);
+      border-radius: 4px;
+      box-shadow: var(--md-elevation-1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 16px 8px;
+    }
+
+    .card-body {
+      padding: 8px 16px 16px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-top: 1px solid var(--md-divider);
+    }
+
+    .card-actions.wrap {
+      flex-wrap: wrap;
+    }
+
+    .card-actions.plain {
+      border-top: 0;
+      padding: 8px 8px 16px;
+    }
+
+    .divider {
+      height: 1px;
+      border: 0;
+      margin: 16px 0;
+      background: var(--md-divider);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 64px;
+      height: 36px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .0892857143em;
+      text-transform: uppercase;
+      color: var(--md-primary);
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      text-decoration: none;
+      transition: box-shadow .28s cubic-bezier(.4, 0, .2, 1), background-color .15s linear;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      margin-left: -4px;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity .15s linear;
+      pointer-events: none;
+    }
+
+    .btn:hover::before {
+      opacity: .04;
+    }
+
+    .btn:focus-visible::before {
+      opacity: .12;
+    }
+
+    .btn:active::before {
+      opacity: .12;
+    }
+
+    .btn-outlined {
+      padding: 0 15px;
+      border: 1px solid var(--md-divider);
+    }
+
+    .btn-contained {
+      color: var(--md-on-primary);
+      background: var(--md-primary);
+      box-shadow: var(--md-elevation-2);
+    }
+
+    .btn-contained:hover {
+      box-shadow: var(--md-elevation-4);
+    }
+
+    .btn-contained:active {
+      box-shadow: var(--md-elevation-8);
+    }
+
+    .btn-large {
+      height: 48px;
+      padding: 0 24px;
+      font-size: 15px;
+    }
+
+    .btn-large svg {
+      width: 22px;
+      height: 22px;
+      margin-left: -4px;
+    }
+
+    .segmented {
+      display: inline-flex;
+    }
+
+    .segmented .btn {
+      border-radius: 0;
+      margin-left: -1px;
+      padding: 0 20px;
+    }
+
+    .segmented .btn:first-child {
+      border-radius: 4px 0 0 4px;
+      margin-left: 0;
+    }
+
+    .segmented .btn:last-child {
+      border-radius: 0 4px 4px 0;
+    }
+
+    .segmented .btn[aria-pressed="true"] {
+      background: rgba(98, 0, 238, .12);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .24;
+      transform: scale(0);
+      animation: ripple .5s cubic-bezier(.4, 0, .2, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Outlined text field / select ---------- */
+    .field {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .field textarea,
+    .field input[type="text"],
+    .field select {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      padding: 16px;
+      border: 1px solid rgba(0, 0, 0, .38);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: .03125em;
+      caret-color: var(--md-primary);
+      outline: none;
+      transition: border-color .15s linear, box-shadow .15s linear;
+    }
+
+    .field textarea {
+      resize: vertical;
+    }
+
+    .field textarea::placeholder,
+    .field input::placeholder {
+      color: transparent;
+    }
+
+    .field textarea:hover,
+    .field input[type="text"]:hover,
+    .field select:hover {
+      border-color: var(--md-on-surface);
+    }
+
+    .field textarea:focus,
+    .field input[type="text"]:focus,
+    .field select:focus {
+      border-color: var(--md-primary);
+      box-shadow: inset 0 0 0 1px var(--md-primary);
+    }
+
+    .field label {
+      position: absolute;
+      left: 12px;
+      top: 16px;
+      padding: 0 4px;
+      background: var(--md-surface);
+      color: var(--md-on-surface-medium);
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: .03125em;
+      transform-origin: left top;
+      pointer-events: none;
+      transition: transform .15s cubic-bezier(.4, 0, .2, 1), color .15s linear;
+    }
+
+    .field textarea:focus+label,
+    .field textarea:not(:placeholder-shown)+label,
+    .field input:focus+label,
+    .field input:not(:placeholder-shown)+label,
+    .field select+label {
+      transform: translateY(-25px) scale(.75);
+    }
+
+    .field textarea:focus+label,
+    .field input:focus+label,
+    .field select:focus+label {
+      color: var(--md-primary);
+    }
+
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 48px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='rgba(0,0,0,.54)' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .helper {
+      padding: 4px 16px 0;
+      margin: 0;
+    }
+
+    .field+.helper {
+      margin-bottom: 16px;
+    }
+
+    /* ---------- Checkbox ---------- */
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .checkbox input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 11px;
+      border: 2px solid rgba(0, 0, 0, .54);
+      border-radius: 2px;
+      background: transparent center / 14px no-repeat;
+      cursor: pointer;
+      outline: none;
+      position: relative;
+      transition: background-color .09s linear, border-color .09s linear;
+    }
+
+    .checkbox input::after {
+      content: "";
+      position: absolute;
+      inset: -11px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      opacity: 0;
+      transition: opacity .15s linear;
+    }
+
+    .checkbox:hover input::after {
+      opacity: .04;
+    }
+
+    .checkbox input:focus-visible::after {
+      opacity: .12;
+    }
+
+    .checkbox input:checked {
+      border-color: var(--md-primary);
+      background-color: var(--md-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+    }
+
+    /* ---------- Output / code surface ---------- */
+    .output-label {
+      margin: 16px 0 4px;
+    }
+
+    .output-label:first-child {
+      margin-top: 0;
+    }
+
+    .output {
+      min-height: 56px;
+      padding: 16px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .04);
+      border: 1px solid var(--md-divider);
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      line-height: 20px;
+      letter-spacing: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .output.error {
+      color: var(--md-error);
+      border-color: var(--md-error);
+    }
+
+    .output.empty {
+      color: var(--md-on-surface-disabled);
+    }
+
+    .output strong {
+      font-weight: 700;
+    }
+
+    .output.copyable {
+      cursor: pointer;
+      transition: background-color .15s linear;
+    }
+
+    .output.copyable:not(.empty):not(.error):hover {
+      background: rgba(98, 0, 238, .08);
+    }
+
+    /* ---------- Dark surface ---------- */
+    .output.mc {
+      background: #1e1e1e;
+      border-color: #1e1e1e;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .output.mc.empty {
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .copy-block+.copy-block {
+      margin-top: 24px;
+    }
+
+    .copy-block .btn {
+      margin-top: 12px;
+    }
+
+    code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .06);
+    }
+
+    /* ---------- Expansion panels ---------- */
+    details.panel {
+      border-top: 1px solid var(--md-divider);
+    }
+
+    details.panel:first-of-type {
+      border-top: 0;
+    }
+
+    details.panel summary {
+      position: relative;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: .009375em;
+      outline: none;
+    }
+
+    details.panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.panel summary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--md-primary);
+      opacity: 0;
+      transition: opacity .15s linear;
+      pointer-events: none;
+    }
+
+    details.panel summary:hover::before {
+      opacity: .04;
+    }
+
+    details.panel summary:focus-visible::before {
+      opacity: .12;
+    }
+
+    details.panel summary svg {
+      flex: none;
+      fill: var(--md-on-surface-medium);
+      transition: transform .2s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    details.panel[open] summary svg {
+      transform: rotate(180deg);
+    }
+
+    details.panel .panel-body {
+      padding: 0 16px 16px;
+    }
+
+    /* ---------- Banner ---------- */
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 4px;
+      background: #fff;
+      border-left: 4px solid var(--md-error);
+      box-shadow: var(--md-elevation-1);
+    }
+
+    .banner svg {
+      flex: none;
+      fill: var(--md-error);
+    }
+
+    .banner.flat {
+      box-shadow: none;
+      border: 1px solid var(--md-divider);
+      border-left: 4px solid var(--md-error);
+    }
+
+    /* ---------- Links ---------- */
+    a {
+      color: var(--md-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a.btn:hover {
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--md-primary);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 24px;
+      padding: 24px 16px;
+      text-align: center;
+      background: #212121;
+      color: rgba(255, 255, 255, .87);
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer .divider {
+      background: rgba(255, 255, 255, .12);
+      max-width: 240px;
+      margin: 12px auto;
+    }
+
+    .footer a {
+      color: var(--md-secondary);
+    }
+
+    /* ---------- Snackbar ---------- */
+    .snackbar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 20;
+      min-width: 288px;
+      max-width: calc(100% - 32px);
+      padding: 14px 16px;
+      border-radius: 4px;
+      background: #323232;
+      color: rgba(255, 255, 255, .87);
+      font-size: 14px;
+      line-height: 20px;
+      box-shadow: var(--md-elevation-6);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .15s cubic-bezier(0, 0, .2, 1), opacity .15s linear;
+    }
+
+    .snackbar.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      .bar-row .version {
+        display: none;
+      }
+
+      .tab {
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 13px;
+        letter-spacing: .05em;
+      }
+
+      .btn {
+        flex: 1 1 auto;
+      }
+
+      .copy-block .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-app-bar">
+    <div class="bar-row">
+      <img src="https://github.com/glsk-dev/DoHead/blob/main/logo.png?raw=true" alt="DoHead2 logo">
+      <h1 class="title">DoHead2</h1>
+      <span class="version">v1.0</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-builder" aria-selected="true" aria-controls="view-builder" onclick="showTab('builder')">Creador de cabezas</button>
+      <button class="tab" role="tab" id="tab-tools" aria-selected="false" aria-controls="view-tools" onclick="showTab('tools')">Herramientas</button>
+      <button class="tab" role="tab" id="tab-info" aria-selected="false" aria-controls="view-info" onclick="showTab('info')">Info</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="panel-view active" id="view-builder" role="tabpanel" aria-labelledby="tab-builder">
+
+      <div class="banner" role="note">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+        </svg>
+        <p class="body2"><strong>¡ATENCIÓN!</strong> Acaba de lanzar esta página web, puede tener errores, si es el caso, contáctame por Discord.</p>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Nombre &amp; generador de descripción</h2>
+          <p class="body2 secondary">Elige un rango y escribe el nick.</p>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <select id="rank">
+              <option value="Usu">Usu</option>
+              <option value="Jup">Jup</option>
+              <option value="Nep">Nep</option>
+              <option value="Mer">Mer</option>
+              <option value="Sat">Sat</option>
+              <option value="YT">YT</option>
+              <option value="Str">Str</option>
+              <option value="Bui">Bui</option>
+              <option value="Ayu">Ayu</option>
+              <option value="Mod">Mod</option>
+              <option value="Adm">Adm</option>
+              <option value="Dev">Dev</option>
+              <option value="Beta">Beta</option>
+            </select>
+            <label for="rank">Rango</label>
+          </div>
+
+          <div class="field" style="margin-top:24px">
+            <input type="text" id="nick" maxlength="16" placeholder=" " autocomplete="off" spellcheck="false">
+            <label for="nick">Nick</label>
+          </div>
+          <p class="caption secondary helper">Nick del jugador (máx. 16 caracteres)</p>
+
+          <label class="checkbox">
+            <input type="checkbox" id="toggleCmd" checked>
+            <span class="body2">Mostrar comandos en la descripción (/p h CabezasPandora - /p h wth)</span>
+          </label>
+        </div>
+        <div class="card-actions wrap">
+          <button class="btn btn-outlined" onclick="openNameMC()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+            </svg>
+            NameMC
+          </button>
+          <button class="btn btn-outlined" onclick="openMinecraftUUID()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+            </svg>
+            MinecraftUUID
+          </button>
+          <button class="btn btn-outlined" onclick="openMineSkin()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+            </svg>
+            MineSkin
+          </button>
+          <button class="btn btn-outlined" onclick="openCabezasP()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+            </svg>
+            CabezasP (legacy)
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Vista previa</h2>
+        </div>
+        <div class="card-body">
+          <div id="preview" class="output mc empty">—</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Copiar</h2>
+          <p class="body2 secondary">Toca el botón (o el campo de texto) para copiar el resultado.</p>
+        </div>
+        <div class="card-body">
+
+          <div class="copy-block">
+            <p class="subtitle2 output-label">Nick</p>
+            <div id="nameOut" class="output copyable empty" onclick="copyOutput('nameOut')">—</div>
+            <button class="btn btn-contained btn-large" onclick="copyOutput('nameOut')">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+              </svg>
+              Copiar nick
+            </button>
+          </div>
+
+          <div class="copy-block">
+            <p class="subtitle2 output-label">Descripción / Lore</p>
+            <div id="loreOut" class="output copyable empty" onclick="copyOutput('loreOut')">—</div>
+            <button class="btn btn-contained btn-large" onclick="copyOutput('loreOut')">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+              </svg>
+              Copiar lore
+            </button>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn" onclick="copyAll()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            Copiar todo
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Generar una cabeza custom con MineSkin</h2>
+          <p class="body2 secondary">Función automática</p>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <textarea id="nbtUuid" rows="1" placeholder=" "></textarea>
+            <label for="nbtUuid">UUID</label>
+          </div>
+          <p class="caption secondary helper">UUID del jugador PREMIUM</p>
+
+          <div class="field">
+            <textarea id="nbtUrl" rows="1" placeholder=" "></textarea>
+            <label for="nbtUrl">URL de la TEXTURA</label>
+          </div>
+          <p class="caption secondary helper">https://textures.minecraft.net/texture/...</p>
+
+          <p class="subtitle2 output-label">NBT generado</p>
+          <div id="nbtOutput" class="output copyable empty" onclick="copyOutput('nbtOutput')">—</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-contained" onclick="copyOutput('nbtOutput')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            Copiar NBT
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Arreglar bug de las cabezas slim</h2>
+          <p class="body2 secondary">Pega el NBT completo de la cabeza aquí, todo el proceso se realizará de forma automática.</p>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <textarea id="slimInput" rows="5" placeholder=" "></textarea>
+            <label for="slimInput">Head NBT</label>
+          </div>
+          <p class="caption secondary helper">{SkullOwner:{Id:"UUID",Properties:{textures:[{Value:"BASE64"}]}}}</p>
+
+          <p class="subtitle2 output-label">NBT arreglado</p>
+          <div id="slimOutput" class="output copyable empty" onclick="copyOutput('slimOutput')">—</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-contained" onclick="removeSlimMetadata()">Clean head</button>
+          <button class="btn" onclick="copyOutput('slimOutput')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            Copiar NBT
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="panel-view" id="view-tools" role="tabpanel" aria-labelledby="tab-tools">
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Convertidor B64</h2>
+        </div>
+        <div class="card-body">
+          <div class="segmented" role="group" aria-label="Conversion mode">
+            <button class="btn btn-outlined" id="btnEncode" aria-pressed="true" onclick="setMode('encode')">Data - B64</button>
+            <button class="btn btn-outlined" id="btnDecode" aria-pressed="false" onclick="setMode('decode')">B64 - Data</button>
+          </div>
+
+          <div class="field" style="margin-top:24px">
+            <textarea id="baseInput" rows="3" placeholder=" "></textarea>
+            <label for="baseInput">Escribe aquí...</label>
+          </div>
+
+          <p class="subtitle2 output-label">Resultado</p>
+          <div id="baseResult" class="output copyable empty" onclick="copyOutput('baseResult')">—</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn" onclick="copyOutput('baseResult')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Formateador de /give (no está en uso de momento)</h2>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <textarea id="giveInput" rows="3" placeholder=" "></textarea>
+            <label for="giveInput">Pega el comando /give aquí...</label>
+          </div>
+
+          <p class="subtitle2 output-label">Resultado en JSON</p>
+          <div id="giveResult" class="output copyable empty" onclick="copyOutput('giveResult')">—</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn" onclick="copyOutput('giveResult')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+            </svg>
+            Copiar resultado
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Espacio para colocar NBTs</h2>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <textarea id="freeArea" rows="5" placeholder=" "></textarea>
+            <label for="freeArea">Pega aquí tus NBTs</label>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="panel-view" id="view-info" role="tabpanel" aria-labelledby="tab-info">
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Plantillas NBT</h2>
+        </div>
+
+        <details class="panel">
+          <summary>
+            NBT principal
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+            </svg>
+          </summary>
+          <div class="panel-body">
+            <div class="output">Esta es la plantilla del NBT principal, lee <strong>Información importante</strong> antes de continuar:<br><br>{SkullOwner:{Id:"(La UUID del jugador PREMIUM va aquí)",Properties:{textures:[{Value:"(Datos B64 aquí)"}]},Name:"(Nick, opcional, borrar la string de NBT si no lo vas a usar)"}}</div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>
+            NBT Base64
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+            </svg>
+          </summary>
+          <div class="panel-body">
+            <div class="output">Esto es el texto decodificado del NBT en B64, lee <strong>Información importante</strong> antes de continuar:<br><br><strong>¡ATENCIÓN! USA SIEMPRE EL PROTOCOLO HTTP, NUNCA USES HTTPS A LA HORA DE CREAR CABEZAS ⚠️.</strong><br><br>{textures:{SKIN:{url:"(Texture URL)"}}}<br><br>Si no funciona, usa este entonces:<br><br>{"textures":{"SKIN":{"url":"(Texture URL)"}}}<br><br>Después, codifícalo en el apartado de "Herramientas".</div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>
+            Firmas GHS &amp; ejemplos (esta cosa no la usa nadie)
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+            </svg>
+          </summary>
+          <div class="panel-body">
+            <div class="output"><strong>GHS (Genuine Head Signature)</strong> firmas creadas por <strong>glsk</strong>, diseñado para demostrar la autenticidad de que esa cabeza está creada por <strong>DoHead2</strong> o derivados.<br><br><strong>¡ATENCIÓN ULTRA MEGA IMPORTANTE! EL USO DE GHS ES COMPLETAMENTE OPCIONAL ⚠️!</strong><br><br>GHS 1.6:<br><br>,GHS:[{Value:"KE5pY2tzIHJlbGV2YW50ZXMgYSBsYSBjYWJlemEpLCBHSFMgdjEuNg=="}]}},<br><br>El uso es <strong>simple</strong>, solo coloca el NBT después de <strong>"textures"</strong>.<br><br>Ejemplo y uso de <strong>GHS</strong> en un <strong>NBT completo</strong>:<br><br>{SkullOwner:{Id:"6b449d2e-08b6-5e78-b724-286848d73e9d",Properties:{textures:[{Value:"e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTg0OTZkMDY5MWUyMzMxMDgyNTc0ZDNmYTdmOGM2NjAzNTk0YzAwOGVjZjg2NTRlZDQwZGFjYzUxYTY5ZjIyMSJ9fX0="}]<strong>,GHS:[{Value:"R2Vsc2lrTUMsIFNreTEwOSBlIElCVEEzMDA1LCBHSFMgdjEuNgo="}]}},</strong>display:{Lore:["§e§l/p h §6§lCabezas§b§lPandora §f- §e§l/p h §6§lwt§b§lh","§7Actualizado el §n01/12/26"],Name:"§8[§bJup§8] §bheysoyunejemplo"}}<br><br><strong>Dato curioso:</strong><br><br>Las comas <strong>(",")</strong> entre los <strong>"data strings"</strong> se usan para separar los strings de NBT para que puedas continuar o finalizar los <strong>strings de NBT con datos diferentes</strong>.</div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>
+            Información importante
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+            </svg>
+          </summary>
+          <div class="panel-body">
+            <div class="banner flat" role="note" style="margin-bottom:16px">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+              </svg>
+              <p class="body2"><strong>¡ATENCIÓN! USA SIEMPRE EL PROTOCOLO HTTP, NUNCA USES HTTPS A LA HORA DE CREAR CABEZAS ⚠️.</strong> El "arreglador" de cabezas slim arregla las cabezas de forma automática y sencilla para hacer el proceso más rápido, una de las cosas que arregla es el molesto bug de <code>metadata.model:"slim"</code>.</p>
+            </div>
+            <div class="output">Es importante saber la UUID del jugador premium para el correcto renderizado de la cabeza.<br>Usa la UUID que te da MineSkin o NameMC<br>Reemplaza los placeholders por datos reales.<br>Más información será añadida posteriormente.<br><strong>- glsk 01/12/26</strong></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="headline6">Sobre DoHead2</h2>
+        </div>
+        <div class="card-body">
+          <p class="body2">
+            DoHead2 junta <strong>DoHead</strong> y <strong>CabezasP</strong>, ambos creados por <strong>glsk976</strong>:
+            cabezas custom, arreglos automáticos a cabezas <strong>slim</strong>, y Generadores IIE con nick &amp; y descripción de forma fácil en una sola web.
+          </p>
+
+          <hr class="divider">
+
+          <p class="body2">GitHub de <strong>CabezasP</strong>:
+            <a href="https://github.com/glsk-dev/CabezasP" target="_blank" rel="noopener">glsk-dev/CabezasP</a>
+          </p>
+          <p class="body2" style="margin-top:8px">GitHub de <strong>DoHead</strong>:
+            <a href="https://github.com/glsk-dev/DoHead" target="_blank" rel="noopener">glsk-dev/DoHead</a>
+          </p>
+
+          <hr class="divider">
+
+          <p class="body2"><strong>Versión alternativa de CabezasP</strong>, creado por <strong>IBTA3005</strong>:
+            <a href="https://sites.google.com/view/cabezaspandora/home" target="_blank" rel="noopener">Versión alternativa</a>
+          </p>
+
+          <hr class="divider">
+
+          <p class="body2">Contacto en <strong>Discord</strong>: <strong>glsk976</strong></p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p class="subtitle2">© 2026 glsk976</p>
+    <hr class="divider">
+    <p class="body2">DoHead2, la versión definitiva</p>
+    <hr class="divider">
+    <p class="body2">
+      Este proyecto está bajo licencia
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      — modificaciones, redistribuciones con <strong>créditos</strong>.
+    </p>
+    <hr class="divider">
+    <p class="body2">
+      Diseño de la página por
+      <a href="https://google.com" target="_blank" rel="noopener">Google</a>.
+    </p>
+  </footer>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    const GIVE_CREDIT = '"Generado por DoHead2"';
+    const formats = {
+      Usu: "§8[§fUsu§8] §f(nick)",
+      Jup: "§8[§bJup§8] §b(nick)",
+      Nep: "§8[§9Nep§8] §9(nick)",
+      Mer: "§8[§2Mer§8] §2(nick)",
+      Sat: "§8[§5Sat§8] §5(nick)",
+      YT: "§8[§4Y§fT§8] §4(nick)",
+      Str: "§8[§dStr§8] §d(nick)",
+      Bui: "§8[§aBui§8] §a(nick)",
+      Ayu: "§8[§eAyu§8] §e(nick)",
+      Mod: "§8[§3Mod§8] §3(nick)",
+      Adm: "§8[§cAdm§8] §c(nick)",
+      Dev: "§8[§6Dev§8] §6(nick)",
+      Beta: "§8[§aBeta§8] §a(nick)"
+    };
+    const colors = {
+      0: "#000000",
+      1: "#0000AA",
+      2: "#00AA00",
+      3: "#00AAAA",
+      4: "#AA0000",
+      5: "#AA00AA",
+      6: "#FFAA00",
+      7: "#AAAAAA",
+      8: "#555555",
+      9: "#5555FF",
+      a: "#55FF55",
+      b: "#55FFFF",
+      c: "#FF5555",
+      d: "#FF55FF",
+      e: "#FFFF55",
+      f: "#FFFFFF"
+    };
+    const DEFAULT_COLOR = "#fff";
+
+    function showTab(name) {
+      ["builder", "tools", "info"].forEach(n => {
+        const selected = n === name;
+        document.getElementById("tab-" + n).setAttribute("aria-selected", String(selected));
+        document.getElementById("view-" + n).classList.toggle("active", selected);
+      });
+      window.scrollTo({
+        top: 0
+      });
+    }
+
+    function setOutput(el, text, state) {
+      el.textContent = text;
+      el.classList.toggle("empty", state === "empty");
+      el.classList.toggle("error", state === "error");
+    }
+    let snackbarTimer;
+
+    function showSnackbar(message) {
+      const bar = document.getElementById("snackbar");
+      bar.textContent = message;
+      bar.classList.add("open");
+      clearTimeout(snackbarTimer);
+      snackbarTimer = setTimeout(() => bar.classList.remove("open"), 3000);
+    }
+
+    function copyText(text, okMessage) {
+      const fail = () => showSnackbar("No se puedo copiar el texto");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showSnackbar(okMessage), fail);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showSnackbar(okMessage);
+        } catch (e) {
+          fail();
+        }
+        document.body.removeChild(ta);
+      }
+    }
+    const copyLabels = {
+      nameOut: "Nick copiado",
+      loreOut: "Lore copiado"
+    };
+
+    function copyOutput(id) {
+      const el = document.getElementById(id);
+      if (el.classList.contains("empty") || el.classList.contains("error")) {
+        showSnackbar(id === "nameOut" || id === "loreOut" ? "Escribe un nick primero" : "No hay nada que copiar");
+        return;
+      }
+      copyText(el.textContent, copyLabels[id] || "Copiado con éxito");
+    }
+
+    function copyAll() {
+      const name = document.getElementById("nameOut");
+      const lore = document.getElementById("loreOut");
+      if (name.classList.contains("empty")) {
+        showSnackbar("Escribe un nick primero");
+        return;
+      }
+      copyText(name.textContent + "\n" + lore.textContent, "Nick y lore copiados con éxito");
+    }
+
+    function generateText() {
+      const rank = document.getElementById("rank").value;
+      const nick = document.getElementById("nick").value.trim();
+      const nameOut = document.getElementById("nameOut");
+      const loreOut = document.getElementById("loreOut");
+      const preview = document.getElementById("preview");
+      if (!nick) {
+        setOutput(nameOut, "—", "empty");
+        setOutput(loreOut, "—", "empty");
+        setOutput(preview, "—", "empty");
+        return;
+      }
+      const now = new Date();
+      const date = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getFullYear()).slice(-2)}`;
+      const showCmd = document.getElementById("toggleCmd").checked;
+      const name = formats[rank].replace("(nick)", nick);
+      const loreLines = [];
+      if (showCmd) {
+        loreLines.push("§e§l/p h §6§lCabezas§b§lPandora §f- §e§l/p h §6§lwt§b§lh");
+      }
+      loreLines.push(`§7Actualizado el §n${date}`);
+      const lore = loreLines.join("\n");
+      setOutput(nameOut, name);
+      setOutput(loreOut, lore);
+      preview.classList.remove("empty", "error");
+      preview.innerHTML = renderPreview(name + "\n" + lore);
+    }
+
+    function renderPreview(text) {
+      let html = "";
+      let color = DEFAULT_COLOR;
+      let bold = false;
+      let underline = false;
+      let italic = false;
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === "§" && text[i + 1]) {
+          const code = text[i + 1].toLowerCase();
+          i++;
+          if (colors[code]) color = colors[code];
+          else if (code === "l") bold = true;
+          else if (code === "n") underline = true;
+          else if (code === "o") italic = true;
+          else if (code === "r") {
+            color = DEFAULT_COLOR;
+            bold = underline = italic = false;
+          }
+        } else if (text[i] === "\n") {
+          html += "<br>";
+          color = DEFAULT_COLOR;
+          bold = underline = italic = false;
+        } else {
+          html += `<span style="color:${color};font-weight:${bold ? "bold" : "normal"};text-decoration:${underline ? "underline" : "none"};font-style:${italic ? "italic" : "normal"}">${text[i]}</span>`;
+        }
+      }
+      return html;
+    }
+
+    function openCabezasP() {
+      window.open("https://glsk-dev.github.io/CabezasP/", "_blank");
+    }
+
+    function openNameMC() {
+      const nick = document.getElementById("nick").value.trim();
+      nick
+        ?
+        window.open("https://namemc.com/profile/" + encodeURIComponent(nick), "_blank") :
+        showSnackbar("Escribe un nick para entrar a NameMC");
+    }
+
+    function openMinecraftUUID() {
+      const nick = document.getElementById("nick").value.trim();
+      nick
+        ?
+        window.open("https://minecraftuuid.com/player/" + encodeURIComponent(nick), "_blank") :
+        showSnackbar("Escribe un nick para entrar a MinecraftUUID");
+    }
+
+    function openMineSkin() {
+      window.open("https://mineskin.org/", "_blank");
+    }
+
+    function encodeUTF8ToBase64(text) {
+      const bytes = new TextEncoder().encode(text);
+      let binary = "";
+      bytes.forEach(b => binary += String.fromCharCode(b));
+      return btoa(binary);
+    }
+
+    function decodeBase64ToUTF8(base64) {
+      const binary = atob(base64);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function generateNBT() {
+      const uuid = document.getElementById("nbtUuid").value.trim();
+      let url = document.getElementById("nbtUrl").value.trim();
+      const output = document.getElementById("nbtOutput");
+      if (!uuid || !url) {
+        setOutput(output, "—", "empty");
+        return;
+      }
+      url = url.replace(/^https:\/\//i, "http://");
+      const textureData = {
+        textures: {
+          SKIN: {
+            url: url
+          }
+        }
+      };
+      const base64 = encodeUTF8ToBase64(JSON.stringify(textureData));
+      const nbt = `{SkullOwner:{Id:"${uuid}",Properties:{textures:[{Value:"${base64}"}]}}}`;
+      setOutput(output, nbt);
+    }
+
+    function removeSlimMetadata() {
+      const input = document.getElementById("slimInput").value.trim();
+      const output = document.getElementById("slimOutput");
+      if (!input) {
+        setOutput(output, "—", "empty");
+        return;
+      }
+      try {
+        const uuidMatch = input.match(/Id:"([^"]+)"/);
+        if (!uuidMatch) {
+          setOutput(output, "Error: UUID no encontrada.", "error");
+          return;
+        }
+        const uuid = uuidMatch[1];
+        const valueMatch = input.match(/Value:"([^"]+)"/);
+        if (!valueMatch) {
+          setOutput(output, "Error: Base64 no encontrado.", "error");
+          return;
+        }
+        const decoded = decodeBase64ToUTF8(valueMatch[1]);
+        const json = JSON.parse(decoded);
+        if (!json.textures || !json.textures.SKIN || !json.textures.SKIN.url) {
+          setOutput(output, "Error: texture URL no encontrado.", "error");
+          return;
+        }
+        const textureUrl = json.textures.SKIN.url.replace(/^https:\/\//i, "http://");
+        const cleanTextureData = {
+          textures: {
+            SKIN: {
+              url: textureUrl
+            }
+          }
+        };
+        const newBase64 = encodeUTF8ToBase64(JSON.stringify(cleanTextureData));
+        setOutput(output, `{SkullOwner:{Id:"${uuid}",Properties:{textures:[{Value:"${newBase64}"}]}}}`);
+      } catch (error) {
+        console.error(error);
+        setOutput(output, "Error: el NBT o el Base64 no es válido.", "error");
+      }
+    }
+    let baseMode = "encode";
+
+    function setMode(mode) {
+      baseMode = mode;
+      document.getElementById("btnEncode").setAttribute("aria-pressed", String(mode === "encode"));
+      document.getElementById("btnDecode").setAttribute("aria-pressed", String(mode === "decode"));
+      handleBase64();
+    }
+
+    function handleBase64() {
+      const input = document.getElementById("baseInput").value;
+      const output = document.getElementById("baseResult");
+      if (!input.trim()) {
+        setOutput(output, "—", "empty");
+        return;
+      }
+      try {
+        if (baseMode === "encode") {
+          setOutput(output, encodeUTF8ToBase64(input));
+        } else {
+          const regex = /[A-Za-z0-9+/]{20,}={0,2}/g;
+          const result = input.replace(regex, chunk => {
+            try {
+              return decodeBase64ToUTF8(chunk);
+            } catch {
+              return chunk;
+            }
+          });
+          setOutput(output, result);
+        }
+      } catch {
+        setOutput(output, "Conversion error", "error");
+      }
+    }
+
+    function extractGiveJSON() {
+      const input = document.getElementById("giveInput").value.trim();
+      const output = document.getElementById("giveResult");
+      if (!input) {
+        setOutput(output, "—", "empty");
+        return;
+      }
+      const start = input.indexOf("{");
+      if (start === -1) {
+        setOutput(output, "No se encontró ningún JSON", "error");
+        return;
+      }
+      let json = input.substring(start);
+      if (json.includes("display:")) {
+        if (json.includes("Lore:[")) {
+          json = json.replace(/Lore:\s*\[/, m => m + GIVE_CREDIT + ",");
+        } else {
+          json = json.replace(/display:\s*\{/, m => m + "Lore:[" + GIVE_CREDIT + "],");
+        }
+      } else {
+        json = json.replace(/\}$/, ",display:{Lore:[" + GIVE_CREDIT + "]}}");
+      }
+      setOutput(output, json);
+    }
+    document.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest(".btn, .tab");
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.width = dot.style.height = size + "px";
+      dot.style.left = (e.clientX - rect.left - size / 2) + "px";
+      dot.style.top = (e.clientY - rect.top - size / 2) + "px";
+      btn.appendChild(dot);
+      dot.addEventListener("animationend", () => dot.remove());
+    });
+    document.getElementById("nick").addEventListener("input", generateText);
+    document.getElementById("rank").addEventListener("change", generateText);
+    document.getElementById("toggleCmd").addEventListener("change", generateText);
+    document.getElementById("nbtUuid").addEventListener("input", generateNBT);
+    document.getElementById("nbtUrl").addEventListener("input", generateNBT);
+    document.getElementById("baseInput").addEventListener("input", handleBase64);
+    document.getElementById("giveInput").addEventListener("input", extractGiveJSON);
+    setMode("encode");
+    generateText();
+    generateNBT();
+  </script>
+
+</body>
+
+</html>
