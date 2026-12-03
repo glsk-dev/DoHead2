@@ -28,7 +28,7 @@
 
 ```bash
 index.html (localmente)
-https://glsk-dev.github.io/DoHead/ (online)
+https://glsk-dev.github.io/DoHead2/ (online)
 ```
 
 ---
